@@ -1,0 +1,85 @@
+\chapter{Forms and Navigation}
+\label{ch:forms}
+\index{form}\index{navigation}
+
+A \emph{form} is an input screen over one record type.  No form is ever
+programmed: every one renders, at the moment it is opened, from the
+application definition --- which is why ``I like the fields in a different
+order'' is a one-instruction change.
+
+\section{Creating a form and its button}
+
+\begin{lstlisting}
+I need an input form for these employees.
+Add a button to get to the form.
+\end{lstlisting}
+
+By default a form carries all of the record type's fields in their defined
+order; fields added to the record type later join its forms automatically at
+the end.  The navigation button appears on the shell (reload the page after
+building one).  A form without a button is still reachable at
+\texttt{/llmbase/app/}\textit{form-name}.
+
+\section{What every form gives you}
+\index{grid}\index{search}
+
+\begin{itemize}[nosep]
+\item \textbf{A list} of the records, with each field formatted per its type
+  --- dates as dates, money to two places, yes/no for booleans, choice
+  labels for lookups, the referenced record's label for references, and
+  \texttt{•••••} for encrypted fields.
+\item \textbf{Search} across the unencrypted text fields.
+\item \textbf{New / Edit / Delete}.  The editor builds one input per field,
+  of the right kind, in the form's order; required fields are marked and
+  enforced.  Deleting asks first, and a record that other records still
+  reference cannot be deleted.
+\item \textbf{Assign} --- when the record type is on the ``from'' side of a
+  relationship, a checkbox list of the other side's records; check and
+  uncheck to manage the assignments.
+\end{itemize}
+
+\section{Picking the parent first}
+\index{scoped form}\index{master selector}
+
+Some screens are not a list of everything --- they are a list of one parent's
+records.  Say so:
+
+\begin{lstlisting}
+I need a screen for these projects that works as follows: I
+first select the client with a dropdown.  I then have a grid
+that will show all of the projects associated with the
+selected client.
+\end{lstlisting}
+
+The client dropdown is then part of the \emph{screen}, above the list, and it
+is the first thing to select: until one is chosen the list is empty and
+nothing else on the screen does anything.  Choose a client and the list shows
+only that client's projects; anything added is filed under that client
+automatically.  Because it is implied for every record on the screen, the
+client appears neither as a column in the list nor as a field in the add/edit
+window.
+
+The selector must be a reference field --- a link from the child record type
+to its parent (chapter~\ref{ch:fields}).  If the screen was built before you
+described this, just say so afterwards:
+
+\begin{lstlisting}
+On the projects screen, the client selection must be the first
+thing the user needs to select, and it is not on a popup.
+\end{lstlisting}
+
+To go back to a plain list of everything, say that instead: \emph{``The
+projects screen should list every project again.''}
+
+\section{Reordering and reshaping}
+
+\begin{lstlisting}
+I like the fields in a different order: name, start date,
+home address.
+\end{lstlisting}
+
+The order names \emph{all} of the form's active fields --- the plan will
+tell you if one is missing.  Removing a field from the record type hides it
+from every form (reversibly); renaming updates everywhere; forms themselves
+can be removed from navigation (\bop{remove\_nav\_item}) or retired with
+their record type.

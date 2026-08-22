@@ -1,0 +1,57 @@
+\chapter{Getting Started}
+\label{ch:getting-started}
+\index{login}\index{getting started}
+
+\section{Logging in}
+
+The login screen asks for three things: your \ui{Company} (your tenant's
+short name), your \ui{Username}, and your \ui{Password}.  Your administrator
+gives you all three.  Each browser tab is its own session; reloading a tab
+resumes it, and after a period of inactivity you are logged out
+automatically.
+
+\section{The shell}
+\index{shell}\index{navigation}
+
+After login you land in the shell: a column of buttons on the left and a
+work area on the right.  The kernel's own buttons are always there ---
+\ui{Dashboard}, \ui{Chat}, \ui{Memories}, and (for administrators)
+\ui{Build Log}, \ui{Users}, \ui{LLM Settings}, \ui{Audit}, and
+\ui{Observability}.  Between \ui{Memories} and the administrative buttons
+appear the buttons of \emph{your built application} --- one per form that
+was given a navigation button.  On a brand-new tenant that space is empty;
+it fills as you build.
+
+The \ui{Dashboard} shows system status: the application version, both of the
+tenant's language models with their live reachability, the database, and the
+server time.
+
+\section{First run: configure the language models}
+\index{LLM settings!first run}
+
+Every tenant configures its own two models --- a chat model and an
+embeddings model --- before the assistant can work.  On a fresh tenant the
+shell says so at login and takes an administrator to the
+\screen{LLM Settings} (chapter~\ref{ch:llm}).  The generated data screens
+work without a language model; only the conversational features wait for
+one.
+
+\section{Your first build}
+
+Switch chat to \ui{Build mode} (administrators only --- the checkbox above
+the message box), and describe your first record type:
+
+\begin{lstlisting}
+I have customers. With these customers, I keep their name,
+phone number, and start date.
+\end{lstlisting}
+
+Review the plan, press \ui{Apply}, then:
+
+\begin{lstlisting}
+I need an input form for these customers.
+Add a button to get to the form.
+\end{lstlisting}
+
+Reload the page and your first button is on the shell.
+Part~II covers building in full.

@@ -1,0 +1,41 @@
+This is what I am feeding build mode:
+
+1.
+I have a number of employees I want to track.
+With each employee I want to track:
+First Name
+Last Name
+Street Address
+city
+state
+zip
+start date
+phone number
+home email address
+work email address
+
+Create a CRUD screen and a button I can get to the screen with.
+------------------------------------------------------------------------
+2.
+I want to track clients.
+I have the following columns associated with a client:
+client name
+state
+email address
+Create a CRUD screen for clients and add a button to the system to get to the screen.
+------------------------------------------------------------------------
+3.
+Each client can have any number of projects.
+I need a CRUD screen for these projects that works as follows:
+I first select the client with a dropdown.
+I then have a grid that will show all of the projects associated with the selected client.
+I can add, change, and delete these projects.
+Add a button so I can get to the screen.
+
+---------------------------------------------------------------------------
+4.
+On the project screen, the client selection dropdown must be the first thing the user needs to select before anything on the screen will do anything..  The client selection is not on a popup.
+-----------------------------------------------------
+
+The employee and client screens are fine but the projects screen is wrong.  The system doesn't understand what I am saying.  It keeps putting the client selection on the add popup but the client selection should be on the main projects screen as the first thing that needs to be selected.
+ 

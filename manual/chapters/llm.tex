@@ -1,0 +1,50 @@
+\chapter{Language Model Settings}
+\label{ch:llm}
+\index{LLM settings}\index{providers}
+
+Every tenant chooses and configures its own two models on the
+\screen{LLM Settings} (permission \perm{llmbase.admin}).  There is no
+installation-wide default: until a tenant configures both, its
+conversational features wait (the generated data screens work regardless).
+
+\section{The chat model}
+\index{provider!chat}
+
+The model that compiles build instructions, plans record operations, and
+phrases answers.  Providers:
+
+\begin{description}[style=nextline,nosep]
+\item[mock]  Deterministic, offline, no server --- fine for evaluation and
+  demonstrations; it follows fixed rules rather than understanding language.
+\item[ollama]  Local models via an Ollama server (URL and model name);
+  business text never leaves your machines.
+\item[openai, anthropic, openrouter]  Cloud providers --- model name and API
+  key.  Keys are write-only: saved, used, never shown again.
+\end{description}
+
+Timeout, maximum tokens, and temperature can be left blank to use the
+installation defaults.  \ui{Test Settings} runs one real round-trip before
+you commit.
+
+\section{The embeddings model}
+\index{provider!embeddings}\index{Reindex Memories}
+
+The second, independent model (mock, ollama, or openai) that powers
+\emph{semantic} recall of memories.  \ui{Test Embeddings} verifies it and
+reports the vector dimension.  Changing the embeddings model changes the
+vector space --- run \ui{Reindex Memories} afterward so old memories are
+findable again.
+
+\section{The external-provider rule}
+\index{consent}\index{external provider}
+
+Business text is never sent to a non-local provider unless your tenant has
+recorded its consent (the checkbox on this screen) or the installation
+explicitly allows it.  With a local provider (mock, ollama) the question
+never arises.
+
+\section{Status at a glance}
+
+The \ui{Dashboard} shows both models with live reachability --- provider,
+model, and up/down with the reason --- so ``is the LLM down?'' has a
+one-glance answer.

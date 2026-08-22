@@ -1,0 +1,44 @@
+\chapter{Memories}
+\label{ch:memory}
+\index{memory}\index{remembered information}
+
+A \emph{memory} is a piece of generic information the assistant retains
+outside any record --- who you are, how your organization works.
+
+\section{Two scopes}
+\index{memory!scopes}
+
+\begin{description}[style=nextline,nosep]
+\item[User scope --- just for you.]  ``My name is Blake.''  ``My favorite
+  color is green.''  Recalled only in your own sessions; invisible to every
+  other user.
+\item[Tenant scope --- for everyone here.]  ``Remember that our fiscal year
+  is February to January.''  Recalled for every user of your tenant; storing
+  or forgetting one requires the write permission.
+\end{description}
+
+Memories are mutable by design: restating a key updates it (``My favorite
+color is blue'' \ldots\ ``My favorite color is green'' keeps one memory,
+now green).  Like everything else, they live inside your tenant --- the
+same username in another tenant recalls nothing of yours.
+
+\section{Recall}
+\index{recall}\index{semantic recall}
+
+Ask, and the assistant answers from memory directly: ``What is my name?''
+$\rightarrow$ ``Your name is Blake.''  Recall is relevance-first --- an old
+memory never falls out of reach just because newer ones exist --- and, when
+the tenant's embeddings model is configured, also \emph{semantic}: ``When do
+we close the books?'' finds the fiscal-year memory with no words in common.
+After changing the embeddings model, an administrator runs
+\ui{Reindex Memories} on the \screen{LLM Settings}
+(chapter~\ref{ch:llm}).
+
+\section{The Memories screen}
+\index{Memories screen}
+
+\ui{Memories} on the shell lists what the assistant knows: your own
+user-scoped memories plus the tenant's shared ones.  \ui{New}, \ui{Edit},
+and \ui{Forget} manage them --- you can always forget your own; tenant-wide
+rows follow the write permission.  Saying it in chat and editing it here are
+the same store.

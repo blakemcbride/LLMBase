@@ -1,0 +1,48 @@
+\chapter{Working with Records}
+\label{ch:using}
+\index{records}\index{data entry}
+
+Once built, the application is used two ways --- and both run through the
+same validated, permission-checked, audited code.
+
+\section{Through the forms}
+
+Click a form's button, and chapter~\ref{ch:forms} describes everything you
+find there.  Data entry needs no language model at all: forms work even
+before the tenant's LLM is configured, and always work the same way.
+
+\section{Through conversation}
+\index{data action}\index{chat!data entry}
+
+With \ui{Build mode} off, the assistant also operates your records:
+
+\begin{lstlisting}
+Add an employee named Jane Roe.
+List the projects.
+Show employees containing smith.
+Edit employees.
+\end{lstlisting}
+
+``Edit'' (or ``open'') answers with the right form --- naming its navigation
+button, or telling you it has none yet and how to add one --- and puts an
+\emph{Open} row in the evidence panel; double-click it to go there.
+
+Creating this way fills the record's label field; open the record in its
+form to complete the rest.  Answers list records by their labels, and the
+evidence panel beside the transcript carries one row per record mentioned
+--- double-click a row to open that record type's form.
+
+Two guarantees hold here:
+
+\begin{itemize}[nosep]
+\item The assistant acts through the same registered tools as everything
+  else --- a user without the write permission cannot create records by
+  phrasing it nicely, and every attempt is recorded.
+\item Record \emph{values} do not flow back into the language model.  Listing
+  returns ids and labels only; an encrypted field's value never leaves the
+  data layer.
+\end{itemize}
+
+If a request names a record type that does not exist, the assistant says so
+--- or, when your sentence reads like a \emph{build} instruction (``I have
+llamas\ldots''), points you to Build mode rather than guessing.

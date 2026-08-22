@@ -1,0 +1,75 @@
+\chapter{Sharing and Replay}
+\label{ch:sharing}
+\index{export}\index{import}\index{replay}\index{build script}
+
+The build log is not just history --- it is a portable definition of your
+application.  This chapter is about moving that definition around: giving
+one tenant's system to another, or reproducing it anywhere, \emph{without a
+single record traveling with it}.
+
+\section{The export file}
+\index{export!file}
+
+Two buttons produce it:
+
+\begin{itemize}[nosep]
+\item \ui{Export Tenant} on the \screen{Tenants} (the administrator, for any
+  tenant, without logging into it);
+\item \ui{Export Build Script} on a tenant's own \screen{Build Log}.
+\end{itemize}
+
+Either way a file named \texttt{\textit{shortname}-functionality.json}
+downloads.  It contains every applied build instruction --- your words and
+the exact operations --- and therefore the complete functionality: record
+types, fields (including which are encrypted), choice lists, relationships,
+forms, and buttons.  It contains \textbf{no records, no memories, no
+conversations} --- a guarantee enforced and tested in code, not a policy.
+(The one thing to know: your build \emph{instructions themselves} are in the
+file, so anything you typed in Build mode travels with it.)
+
+\section{Where an export file can go}
+\index{initial functionality}\index{Import Script}
+
+Browse and select the file in any of three places:
+
+\begin{description}[style=nextline,nosep]
+\item[A new tenant's initial functionality.]  \screen{Tenants}
+  $\rightarrow$ \ui{New Tenant} $\rightarrow$ select the file.  The tenant
+  is born with the whole application, empty.  If provisioning fails
+  part-way, the tenant is removed entirely --- no half-built workspaces.
+\item[An existing tenant, pushed by the administrator.]  \screen{Tenants}
+  $\rightarrow$ select the tenant $\rightarrow$ \ui{Import Script}.
+\item[An existing tenant, imported by its own administrator.]
+  \screen{Build Log} $\rightarrow$ \ui{Import Build Script}.
+\end{description}
+
+An existing tenant keeps its users and memories and gains the application
+empty.  Importing requires that the receiving tenant has not built anything
+yet --- there is no merging of two built applications.
+
+\section{Exact or reinterpret}
+\index{replay!modes}
+
+Everywhere a script is applied you choose the mode:
+
+\begin{description}[style=nextline,nosep]
+\item[Exact (the default).]  The recorded operations re-execute in order.
+  No language model is involved, and the resulting structure is identical to
+  the source's --- guaranteed, byte for byte in the catalog's canonical
+  description.
+\item[Reinterpret.]  The English instructions are compiled afresh by the
+  language model --- a new derivation that means the same thing but may make
+  different, equally valid choices (a field named \texttt{full\_name} where
+  the original chose \texttt{name}).  Useful when a newer model reads your
+  intent better than the original compilation did.
+\end{description}
+
+\section{A worked example}
+
+Tenant \texttt{acme} has built a system worth copying.  As the
+administrator: \screen{Tenants} $\rightarrow$ select \texttt{acme}
+$\rightarrow$ \ui{Export Tenant} --- the file downloads.  Then
+\ui{New Tenant}: short name \texttt{beta}, its first admin user, and the
+downloaded file as initial functionality, mode Exact.  Log into
+\texttt{beta}: every button and form from \texttt{acme} is there, every
+table empty, and not one of \texttt{acme}'s records anywhere.

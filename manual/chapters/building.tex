@@ -1,0 +1,91 @@
+\chapter{The Build Conversation}
+\label{ch:building}
+\index{Build mode}\index{building}
+
+Building happens in chat, with the \ui{Build mode} checkbox on.  Build mode
+is available only to administrators (\perm{llmbase.admin}), because a build
+instruction changes what the application \emph{is} for everyone in the
+tenant.
+
+\section{Instruction, plan, apply}
+\index{plan}\index{Apply}
+
+Each instruction goes through the same three steps:
+
+\begin{enumerate}[nosep]
+\item \textbf{You say what you want.}  Plain language: what to store, what a
+  form should look like, what should change.
+\item \textbf{The system shows its plan.}  A one-line summary followed by a
+  numbered list --- one line per operation, generated deterministically from
+  the operations themselves (``Create record type `employee' with 5
+  field(s)\ldots'', ``Add field `ssn' (text, ENCRYPTED) to `employee'{}'').
+  If the instruction cannot be compiled into valid operations, you get the
+  precise reasons instead of a plan.
+\item \textbf{You press \ui{Apply} --- or \ui{Discard}.}  Nothing has
+  happened until Apply.  The operations execute in a single database
+  transaction: an instruction either fully applies or leaves nothing behind.
+\end{enumerate}
+
+\section{The canonical conversation}
+\index{narrative}
+
+The whole style of the system fits in one exchange:
+
+\begin{lstlisting}
+I have employees. With these employees, I keep their name,
+home address, personal phone number, personal email address,
+and start date.
+
+I also store the employee's social security account number.
+That number must be encrypted.
+
+I need an input form for these employees.
+Add a button to get to the form.
+
+I like the fields in a different order: name, start date,
+personal email address, personal phone number, home address,
+social security account number.
+
+I want to track projects. For each project I keep a name
+and a description.
+
+I need an input form for these projects. Add a button.
+
+I assign employees to projects.
+\end{lstlisting}
+
+Seven instructions; a working two-entity application with an encrypted
+field, two screens, and an assignment relationship.
+
+\section{Destructive operations}
+\index{destructive operations}\index{drop}
+
+Most removals are \emph{soft}: hiding a field or a record type is reversible
+and keeps the data.  Three operations destroy data permanently:
+
+\begin{itemize}[nosep]
+\item \bop{drop\_field\_data}
+\item \bop{drop\_entity\_data}
+\item \bop{drop\_relationship\_data}
+\end{itemize}
+
+\noindent
+A plan containing one is flagged loudly, and Apply opens a confirmation that
+requires you to \emph{type the name} of what would be destroyed.
+
+\section{The Build Log}
+\index{Build Log}
+
+Every applied instruction is recorded --- your words and the exact
+operations --- on the \screen{Build Log} (administrators).  Double-click a
+row to see its operations.  The log is append-only, densely numbered, and is
+the source for export and replay (chapter~\ref{ch:sharing}).
+
+\section{When the compiler misunderstands}
+
+The plan is your safeguard: read it, and Discard freely --- discarded plans
+cost nothing and are not recorded.  If a proposal fails validation, the
+system feeds the problems back to the model once for a corrected attempt
+before giving up and showing you the reasons.  Rephrasing usually does the
+rest; the last ten build instructions ride along as context, so follow-ups
+like ``the same for vendors'' tend to resolve sensibly.

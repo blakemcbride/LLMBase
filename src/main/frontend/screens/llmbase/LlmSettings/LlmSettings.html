@@ -1,0 +1,102 @@
+<div style="margin: 10px;">
+
+    <h3 style="margin-top: 0;">LLM Settings</h3>
+
+    <div style="max-width: 620px; color: #555; margin-bottom: 14px;">
+        Your organization chooses which language model powers its assistant.  A local
+        Ollama server keeps all business data on your own infrastructure; OpenAI,
+        Anthropic, and OpenRouter are cloud providers and require your consent to send
+        business text off-site.
+    </div>
+
+    <div style="margin-top: 12px;">
+        <div style="display: inline-block; width: 190px; text-align: right; margin-right: 8px;">Provider:</div>
+        <drop-down id="lls-provider" style="width: 240px;" required></drop-down>
+    </div>
+
+    <div style="margin-top: 12px;">
+        <div style="display: inline-block; width: 190px; text-align: right; margin-right: 8px;">
+            <text-label id="lls-model-label">Model:</text-label>
+        </div>
+        <text-input id="lls-model" style="width: 320px;"></text-input>
+    </div>
+
+    <div style="margin-top: 12px;">
+        <div style="display: inline-block; width: 190px; text-align: right; margin-right: 8px;">
+            <text-label id="lls-server-url-label">Ollama server URL:</text-label>
+        </div>
+        <text-input id="lls-server-url" style="width: 320px;" placeholder="http://localhost:11434"></text-input>
+    </div>
+
+    <div style="margin-top: 12px;">
+        <div style="display: inline-block; width: 190px; text-align: right; margin-right: 8px;">
+            <text-label id="lls-api-key-label">API key:</text-label>
+        </div>
+        <text-input id="lls-api-key" style="width: 320px;" password autocomplete="off"></text-input>
+        <text-label id="lls-api-key-hint" style="margin-left: 8px; color: #777;"></text-label>
+    </div>
+
+    <div style="margin-top: 12px; margin-left: 198px;">
+        <check-box id="lls-external">I consent to sending this organization's business data to this cloud provider</check-box>
+    </div>
+
+    <div style="margin-top: 18px; margin-left: 198px; font-weight: bold;">Options (blank = system default)</div>
+
+    <div style="margin-top: 8px;">
+        <div style="display: inline-block; width: 190px; text-align: right; margin-right: 8px;">Timeout (seconds):</div>
+        <numeric-input id="lls-timeout" style="width: 100px;" dollar-sign="false" decimal-places="0" min="1"></numeric-input>
+    </div>
+    <div style="margin-top: 8px;">
+        <div style="display: inline-block; width: 190px; text-align: right; margin-right: 8px;">Max response tokens:</div>
+        <numeric-input id="lls-max-tokens" style="width: 100px;" dollar-sign="false" decimal-places="0" min="1"></numeric-input>
+    </div>
+    <div style="margin-top: 8px;">
+        <div style="display: inline-block; width: 190px; text-align: right; margin-right: 8px;">Temperature:</div>
+        <numeric-input id="lls-temperature" style="width: 100px;" dollar-sign="false" decimal-places="2" min="0" max="2"></numeric-input>
+    </div>
+
+    <div style="margin-top: 14px; margin-left: 198px;">
+        <push-button id="lls-test">Test</push-button>
+    </div>
+
+    <h4 style="margin-top: 26px; margin-bottom: 4px;">Embeddings provider</h4>
+    <div style="max-width: 620px; color: #555; margin-bottom: 10px;">
+        Used for semantic (vector) memory search.  It is independent of
+        the chat provider — for example, chat through Anthropic while embedding locally
+        with Ollama — and it is required: the system needs both LLMs to be fully
+        functional.
+    </div>
+
+    <div style="margin-top: 8px;">
+        <div style="display: inline-block; width: 190px; text-align: right; margin-right: 8px;">Embeddings provider:</div>
+        <drop-down id="lls-emb-provider" style="width: 240px;"></drop-down>
+    </div>
+    <div style="margin-top: 8px;">
+        <div style="display: inline-block; width: 190px; text-align: right; margin-right: 8px;">
+            <text-label id="lls-emb-model-label">Embeddings model:</text-label>
+        </div>
+        <text-input id="lls-emb-model" style="width: 320px;"></text-input>
+    </div>
+    <div style="margin-top: 8px;">
+        <div style="display: inline-block; width: 190px; text-align: right; margin-right: 8px;">
+            <text-label id="lls-emb-url-label">Ollama server URL:</text-label>
+        </div>
+        <text-input id="lls-emb-url" style="width: 320px;" placeholder="http://localhost:11434"></text-input>
+    </div>
+    <div style="margin-top: 8px;">
+        <div style="display: inline-block; width: 190px; text-align: right; margin-right: 8px;">
+            <text-label id="lls-emb-key-label">API key:</text-label>
+        </div>
+        <text-input id="lls-emb-key" style="width: 320px;" password autocomplete="off"></text-input>
+        <text-label id="lls-emb-key-hint" style="margin-left: 8px; color: #777;"></text-label>
+    </div>
+    <div style="margin-top: 14px; margin-left: 198px;">
+        <push-button id="lls-emb-test">Test Embeddings</push-button>
+        <push-button id="lls-emb-reindex" style="margin-left: 10px;">Reindex Memories</push-button>
+    </div>
+
+    <div style="margin-top: 26px; margin-left: 198px;">
+        <push-button id="lls-save">Save</push-button>
+    </div>
+
+</div>

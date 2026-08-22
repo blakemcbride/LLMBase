@@ -1,0 +1,46 @@
+<div>
+
+    <h3 style="margin-top: 0;">Chat</h3>
+
+    <div style="display: inline-block; vertical-align: top; margin-right: 24px;">
+        <textbox-input id="chat-transcript" style="width: 560px; height: 360px;"></textbox-input>
+        <br>
+        <div style="margin-top: 6px;">
+            <check-box id="chat-build-mode"></check-box>
+            <text-label id="chat-build-mode-label" style="margin-left: 4px;">Build mode — change what this application IS</text-label>
+        </div>
+        <textbox-input id="chat-input" style="width: 470px; height: 80px; margin-top: 8px; vertical-align: bottom;" placeholder="Ask, or tell me what to remember"></textbox-input>
+        <push-button id="chat-send" style="margin-left: 8px; vertical-align: bottom;">Send</push-button>
+        <div style="margin-top: 8px;">
+            <push-button id="chat-apply">Apply</push-button>
+            <push-button id="chat-discard" style="margin-left: 8px;">Discard</push-button>
+            <push-button id="chat-clear" style="margin-left: 24px;">Clear</push-button>
+        </div>
+    </div>
+
+    <div style="display: inline-block; vertical-align: top; width: 360px;">
+        <h4 style="margin-top: 0; margin-bottom: 4px;">Evidence</h4>
+        <div id="chat-evidence-grid" style="width: 360px; height: 300px;"></div>
+        <div style="margin-top: 6px; font-size: 90%;">
+            Double-click a row to open it.
+        </div>
+    </div>
+
+    <popup id="chat-destroy-popup" width="440px" height="260px">
+        <popup-title>This plan DESTROYS data</popup-title>
+        <popup-body>
+            <div style="max-width: 400px;">
+                <text-label id="chat-destroy-list"></text-label>
+            </div>
+            <div style="margin-top: 12px;">
+                Type <b><text-label id="chat-destroy-target"></text-label></b> to confirm:
+            </div>
+            <text-input id="chat-destroy-input" style="width: 260px; margin-top: 6px;"></text-input>
+            <div style="margin-top: 14px;">
+                <push-button id="chat-destroy-ok">Destroy</push-button>
+                <push-button id="chat-destroy-cancel" style="margin-left: 8px;">Cancel</push-button>
+            </div>
+        </popup-body>
+    </popup>
+
+</div>

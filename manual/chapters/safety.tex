@@ -1,0 +1,48 @@
+\chapter{Audit, Observability, and Safety}
+\label{ch:safety}
+\index{audit}\index{observability}\index{safety checklist}
+
+\section{The audit trail}
+\index{audit trail}
+
+Every mutation, permission denial, settings change, build instruction, and
+tenant-administration act is written to your tenant's own audit trail ---
+who, what, when, and the outcome --- readable on the \screen{Audit}
+(\perm{llmbase.admin}).  Record-change entries name the fields touched, never
+their values.  The trail lives inside the tenant's schema, so it moves with
+backups and can never mix with another tenant's.
+
+\section{Observability}
+\index{Observability screen}
+
+The \screen{Observability} (administrators) shows the running system's
+vitals: language-model calls by operation and provider (counts, errors,
+average latency), retrieval activity, and tool outcomes (ok / error /
+denied).  These counters are installation-wide and deliberately carry no
+tenant vocabulary; your tenant's own durable records are the audit trail and
+the tool-call log.
+
+\section{The production safety checklist}
+\index{safety checklist}
+
+The same screen computes a checklist from the \emph{live} configuration ---
+not from documentation:
+
+\begin{itemize}[nosep]
+\item Authentication enabled (a database is configured)
+\item Permissions configured
+\item A real (non-mock) chat model configured
+\item A real (non-mock) embeddings model configured
+\item External LLM data sharing off unless deliberately consented
+\item Audit logging enabled
+\item The field-encryption key configured before encrypted fields exist ---
+  and, once set, never changed (existing encrypted values would become
+  unreadable)
+\item Database backups configured and acknowledged
+\item Prompt logging not at `full' (which would put business text in logs)
+\item Development tenant seeding off
+\end{itemize}
+
+Every ``warn'' is either fixed or consciously accepted before production.
+Deployment procedures --- database setup, backups, reverse proxies --- live
+in \texttt{DEPLOYMENT.md} in the source tree.

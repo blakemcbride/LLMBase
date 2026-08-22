@@ -1,0 +1,67 @@
+\chapter{The Assistant}
+\label{ch:chat}
+\index{chat}\index{assistant}
+
+The \screen{Chat} is one conversation window with two modes.  With
+\ui{Build mode} off (the normal state) you are \emph{using} the system; with
+it on (administrators only) you are \emph{changing} the system
+(chapter~\ref{ch:building}).  This chapter covers the using side.
+
+\section{What you can say}
+
+\begin{description}[style=nextline,nosep]
+\item[Questions about the system itself.]  ``What is this system?'',
+  ``What can you do?'', ``What is a form?'', ``How does build mode work?''
+  --- answered from the system's built-in self-description, deterministic
+  and identical with or without a language model.
+\item[Things to remember.]  ``My name is Blake.''  ``Remember that our
+  fiscal year is February to January.''  Chapter~\ref{ch:memory}.
+\item[Questions over what it remembers.]  ``What is my name?''  ``When does
+  the fiscal year start?''  Answered directly from stored memories --- the
+  authoritative sentence, not a paraphrase.
+\item[Record operations.]  ``Add an employee named Jane Roe.''
+  ``List the projects.''  Chapter~\ref{ch:using}.
+\end{description}
+
+\section{Conversations persist}
+\index{conversation}
+
+Dialogue is not stateless: every exchange is stored as an append-only
+conversation in your tenant, the recent turns ride along so pronouns and
+follow-ups resolve, and the assistant will not re-introduce itself
+mid-dialogue.  Your conversations are yours: another user's dialogue ---
+even under the same username in another tenant --- is never read.
+
+The two modes keep \emph{separate} conversations.  Asking what your fiscal
+year is and instructing the builder to add a field are different subjects,
+so each mode has its own transcript; turning \ui{Build mode} on and off
+switches between them and never interleaves the two.
+
+Both transcripts survive going to another screen and coming back, and a
+page reload, so a conversation is not lost to a glance at another screen.
+They are per browser tab and end when you log out.  A plan that was
+compiled but never applied is not carried across screens --- the builder
+says so, and you send the instruction again.
+
+\ui{Clear} starts the current mode's conversation over: it empties that
+transcript (after asking) and leaves the other mode's alone.  From the next
+message the assistant remembers nothing of what was said before --- what
+you told it to \emph{remember} is unaffected (chapter~\ref{ch:memory}), and
+the cleared exchanges remain in the tenant's permanent record.
+
+\section{Evidence}
+\index{evidence}
+
+Beside the transcript, the evidence grid names what an answer was based on:
+\texttt{memory} rows (double-click opens the \screen{Memories}),
+\texttt{record} rows (double-click opens the record type's form), and
+\texttt{system} rows naming the built-in documentation used.  An answer with
+no evidence is the assistant saying so plainly --- it does not dress up
+guesses.
+
+\section{While it thinks}
+
+Calls that reach a language model show a \ui{Thinking\ldots} overlay; how
+long that lasts depends entirely on the provider your tenant chose
+(chapter~\ref{ch:llm}).  If no working model is configured, the assistant
+says so and sends an administrator to the \screen{LLM Settings}.

@@ -1,0 +1,64 @@
+\chapter{What This System Is}
+\label{ch:philosophy}
+\index{philosophy}\index{kernel}
+
+This system begins as a \emph{kernel}: a language model, an embeddings model,
+a PostgreSQL database, a chat, and the administrative machinery around them
+--- users, roles, auditing, and isolated workspaces called tenants.  There
+are no customer screens, no inventory module, no fixed forms.  The
+application your organization actually uses is \emph{built by instruction}:
+
+\begin{lstlisting}
+I have employees. With these employees, I keep their name,
+home address, personal phone number, personal email address,
+and start date.
+\end{lstlisting}
+
+Say that in Build mode and the system compiles it into precise build
+operations, shows you the plan, and --- when you press \ui{Apply} ---
+creates the database table, the typed columns, and everything needed to work
+with employees.  Later instructions add an encrypted social security number,
+an input form with its navigation button, a different field order, projects,
+and the ability to assign employees to projects.  Nothing about employees or
+projects exists as program code; it is all \emph{data about your
+application}, created by conversation.
+
+\section{The LLM proposes; deterministic code disposes}
+\index{determinism}\index{LLM!role of}
+
+The language model has exactly one job in building: translating your English
+into a small, fixed vocabulary of build operations (appendix~\ref{app:ops}).
+It never writes SQL, never touches the database, never renders a screen.
+Deterministic code validates every proposed operation against the current
+application definition, reports every problem it finds, executes the
+operations inside a single database transaction, and renders every form from
+the resulting catalog.  The numbered plan you approve is generated from the
+operations themselves --- so what you read is what will run, not what the
+model claims will run.
+
+The same division holds in daily use.  When you say \texttt{Add an employee
+named Jane Roe}, the model only maps your sentence onto the catalog; the
+record is created by the same validated, permission-checked, audited code
+path that the input form uses.
+
+\section{Everything is replayable}
+\index{build log}\index{replay}
+
+Every applied instruction is stored in the build log in both forms: your
+words and the exact operations.  That history \emph{is} the application.
+Export it and you hold a file that can reproduce the entire application ---
+empty of data --- in a fresh workspace, either \emph{exactly} (the recorded
+operations re-execute; no LLM involved) or by \emph{reinterpretation} (your
+English is compiled afresh).  Chapter~\ref{ch:sharing} shows how this lets
+one tenant's system be given to another without sharing a single record.
+
+\section{Tenants are walls, not folders}
+\index{tenant!isolation}
+
+Each tenant --- each company using the installation --- lives in its own
+database schema: its users, its memories, its built application, its
+records.  The tenant is determined by the login session on the server, never
+by anything a request carries, and every query runs inside the session's own
+schema.  One tenant cannot see, name, or reach another tenant's anything;
+the isolation is enforced by code and proven by tests, not promised by
+policy.  Chapter~\ref{ch:administration} describes the administrative view.

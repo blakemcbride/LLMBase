@@ -1,0 +1,41 @@
+\chapter{Permission Reference}
+\label{app:permissions}
+\index{permissions!reference}
+
+Permissions are granted to roles; roles are granted to users; all of it
+lives inside each tenant.  The server enforces permissions on every call ---
+screens only hide what a user cannot do.
+
+\begin{center}
+\begin{tabular}{lp{8.6cm}}
+\toprule
+\textbf{Permission} & \textbf{Gates} \\
+\midrule
+\perm{llmbase.read} &
+  Reading records, memories, and forms; chat questions and recall. \\
+\perm{llmbase.write} &
+  Creating, changing, and deleting records; assignments; tenant-scoped
+  memories. \\
+\perm{llmbase.admin} &
+  Build mode and the Build Log (including export/import), LLM Settings,
+  Audit, and Observability. \\
+\perm{llmbase.tool.execute} &
+  Reserved for direct tool execution by future automation. \\
+\perm{llmbase.user.admin} &
+  The Users screen: creating users, resetting passwords, assigning roles. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\medskip
+\noindent
+The seeded roles: \perm{tenant\_admin} holds all five;
+\perm{staff} holds \perm{llmbase.read}, \perm{llmbase.write}, and
+\perm{llmbase.tool.execute}; \perm{readonly} holds \perm{llmbase.read}.
+
+\medskip
+\noindent
+Tenant administration --- creating, enabling, disabling, exporting,
+importing into, and deleting tenants --- is deliberately \emph{not} a
+permission: it is gated by membership in the administration company, and
+only there.

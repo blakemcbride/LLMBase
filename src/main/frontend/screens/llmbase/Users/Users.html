@@ -1,0 +1,39 @@
+<div>
+
+    <h3 style="margin-top: 0;">Users</h3>
+
+    <div id="users-grid" style="width: 640px; height: 380px;"></div>
+
+    <div style="margin-top: 10px;">
+        <push-button id="users-new">New</push-button>
+        <push-button id="users-edit" style="margin-left: 8px;">Edit</push-button>
+        <push-button id="users-delete" style="margin-left: 8px;">Delete</push-button>
+    </div>
+
+    <popup id="user-edit-popup" height="370px" width="420px">
+        <popup-title><text-label id="ue-title"></text-label></popup-title>
+        <popup-body>
+            <div style="margin: 10px;">
+                <div style="display: inline-block; width: 90px; text-align: right; margin-right: 8px;">User name:</div>
+                <text-input id="ue-username" style="width: 220px;" required minlength="2"></text-input>
+                <br>
+                <div style="display: inline-block; width: 90px; text-align: right; margin-right: 8px; margin-top: 12px;">Password:</div>
+                <text-input id="ue-password" style="width: 220px; margin-top: 12px;" password></text-input>
+                <br>
+                <div style="display: inline-block; width: 90px; text-align: right; margin-right: 8px; margin-top: 12px;">Confirm:</div>
+                <text-input id="ue-password2" style="width: 220px; margin-top: 12px;" password></text-input>
+                <br>
+                <div style="display: inline-block; width: 90px; text-align: right; margin-right: 8px; margin-top: 12px;">Active:</div>
+                <drop-down id="ue-active" style="width: 100px; margin-top: 12px;"></drop-down>
+                <br>
+                <div style="display: inline-block; width: 90px; text-align: right; margin-right: 8px; margin-top: 12px;">Role:</div>
+                <drop-down id="ue-role" style="width: 180px; margin-top: 12px;" required></drop-down>
+                <div style="margin-top: 20px; text-align: center;">
+                    <push-button id="ue-ok">Save</push-button>
+                    <push-button id="ue-cancel" style="margin-left: 16px;">Cancel</push-button>
+                </div>
+            </div>
+        </popup-body>
+    </popup>
+
+</div>

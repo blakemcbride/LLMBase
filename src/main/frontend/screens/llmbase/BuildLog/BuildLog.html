@@ -1,0 +1,50 @@
+<div>
+
+    <h3 style="margin-top: 0;">Build Log</h3>
+
+    <div style="margin-bottom: 8px; max-width: 720px; color: #555;">
+        Every applied build instruction — your words and the exact operations.
+        Export Build Script downloads this application's functionality as a file
+        (never any records); use it as a new tenant's initial functionality, or
+        import one here to receive another tenant's application.
+    </div>
+
+    <div id="bl-grid" style="width: 860px; height: 380px;"></div>
+
+    <div style="margin-top: 10px;">
+        <push-button id="bl-view">View Operations</push-button>
+        <push-button id="bl-export" style="margin-left: 12px;">Export Build Script</push-button>
+        <push-button id="bl-import" style="margin-left: 12px;">Import Build Script</push-button>
+    </div>
+
+    <popup id="bl-import-popup" width="620px" height="320px">
+        <popup-title>Import Build Script</popup-title>
+        <popup-body>
+            <div style="margin-bottom: 8px;">
+                Select a build-script file exported from another tenant to receive its
+                functionality — the application definition only, never any records.
+                Importing requires that this tenant has not built anything yet.
+            </div>
+            <file-upload id="bl-import-file" accept=".json,application/json"></file-upload>
+            <div style="margin-top: 10px;">
+                <div style="display: inline-block; width: 110px; text-align: right; margin-right: 8px;">Replay mode:</div>
+                <drop-down id="bl-import-mode" style="width: 260px;"></drop-down>
+            </div>
+            <div style="margin-top: 14px;">
+                <push-button id="bl-import-ok">Import</push-button>
+                <push-button id="bl-import-cancel" style="margin-left: 8px;">Cancel</push-button>
+            </div>
+        </popup-body>
+    </popup>
+
+    <popup id="bl-ops-popup" width="640px" height="440px">
+        <popup-title>Operations</popup-title>
+        <popup-body>
+            <textbox-input id="bl-ops-text" style="width: 590px; height: 320px;"></textbox-input>
+            <div style="margin-top: 10px;">
+                <push-button id="bl-ops-close">Close</push-button>
+            </div>
+        </popup-body>
+    </popup>
+
+</div>

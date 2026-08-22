@@ -1,0 +1,8 @@
+
+----
+
+Continue with the next phase
+
+----
+
+I have to leave for a while.  During that time, as you complete a phase, commit it and then automatically start the next phase.  Continue this loop until done with the whole project.

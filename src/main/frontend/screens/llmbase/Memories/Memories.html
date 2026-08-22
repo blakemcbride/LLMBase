@@ -1,0 +1,38 @@
+<div>
+
+    <h3 style="margin-top: 0;">Memories</h3>
+
+    <div style="margin-bottom: 6px; font-size: 90%;">
+        What the agent remembers: your own memories, and memories shared by everyone
+        in your organization.
+    </div>
+
+    <div id="memories-grid" style="width: 760px; height: 380px;"></div>
+
+    <div style="margin-top: 10px;">
+        <push-button id="memories-new">New</push-button>
+        <push-button id="memories-edit" style="margin-left: 8px;">Edit</push-button>
+        <push-button id="memories-delete" style="margin-left: 8px;">Forget</push-button>
+    </div>
+
+    <popup id="memory-edit-popup" height="330px" width="480px">
+        <popup-title><text-label id="me-title"></text-label></popup-title>
+        <popup-body>
+            <div style="margin: 10px;">
+                <div style="display: inline-block; width: 60px; text-align: right; margin-right: 8px;">Scope:</div>
+                <drop-down id="me-scope" style="width: 220px;"></drop-down>
+                <br>
+                <div style="display: inline-block; width: 60px; text-align: right; margin-right: 8px; margin-top: 12px;">Key:</div>
+                <text-input id="me-key" style="width: 260px; margin-top: 12px;" required placeholder="e.g. fiscal year"></text-input>
+                <br>
+                <div style="display: inline-block; width: 60px; text-align: right; margin-right: 8px; margin-top: 12px; vertical-align: top;">Value:</div>
+                <textbox-input id="me-value" style="width: 340px; height: 90px; margin-top: 12px;" required></textbox-input>
+                <div style="margin-top: 20px; text-align: center;">
+                    <push-button id="me-ok">Save</push-button>
+                    <push-button id="me-cancel" style="margin-left: 16px;">Cancel</push-button>
+                </div>
+            </div>
+        </popup-body>
+    </popup>
+
+</div>

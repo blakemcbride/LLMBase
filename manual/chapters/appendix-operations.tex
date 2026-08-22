@@ -1,0 +1,62 @@
+\chapter{Build Operation Reference}
+\label{app:ops}
+\index{build operations!reference}
+
+Every build instruction compiles into operations from this fixed vocabulary.
+You normally never write these --- the plan shows them, the build log stores
+them, and exact replay re-executes them.  Names are engine-sanitized
+lowercase snake\_case; \texttt{id}, \texttt{created\_at}, and
+\texttt{updated\_at} are reserved on every record type.
+
+\begin{description}[style=nextline]
+\item[\bop{define\_entity} \{name, label?, fields, label\_field?\}]
+  Create a record type and its table.  Each field: \{name, type, required?,
+  encrypted?, label?, lookup?, entity?\}.
+\item[\bop{add\_field} \{entity, field\}]
+  Add one field; it joins every existing form of the type at the end.
+\item[\bop{alter\_field} \{entity, field, set\}]
+  Change a field's label or required flag, or encrypt it in place
+  (decrypting in place is refused).
+\item[\bop{rename\_field} \{entity, from, to\}]
+  Rename, preserving all data.
+\item[\bop{remove\_field} \{entity, field\}]
+  Hide a field everywhere --- reversible; the column and data stay.
+\item[\bop{drop\_field\_data} \{entity, field\}]
+  \textbf{Destroys} the column and its data.  Typed confirmation.
+\item[\bop{define\_lookup} \{name, values\}]
+  Create a choice list: \{value, label?\} each.
+\item[\bop{define\_relationship} \{name, from, to\}]
+  Connect two record types many-to-many (the assignment table is managed for
+  you).  A many-to-one link is a reference \emph{field}, not a relationship.
+\item[\bop{remove\_relationship} \{name\}]
+  Hide a relationship --- reversible; assignments stay.
+\item[\bop{drop\_relationship\_data} \{name\}]
+  \textbf{Destroys} the assignment table.  Typed confirmation.
+\item[\bop{define\_form} \{name, entity, label?, fields?, scope\_field?\}]
+  Create a form; by default it carries all active fields in order.
+  \bop{scope\_field} names a reference field to make the screen's master
+  selector (see \bop{set\_form\_scope}).
+\item[\bop{reorder\_form\_fields} \{form, order\}]
+  Set the form's field order; the order names all of its active fields.
+\item[\bop{set\_form\_scope} \{form, field\}]
+  Make \bop{field} --- a reference field of the form's record type --- the
+  master selector: it appears on the screen itself, above the list, and is the
+  first thing the user picks.  The list then shows only that parent's records,
+  new records are filed under it, and the field appears neither as a column nor
+  in the add/edit window.  An empty \bop{field} removes the selector and the
+  screen lists everything again.
+\item[\bop{add\_nav\_item} \{form, label?\}]
+  Put the form's button on the shell.
+\item[\bop{remove\_nav\_item} \{form\}]
+  Take the button off.
+\item[\bop{rename\_entity} \{from, to\}]
+  Rename a record type, preserving all data and connections.
+\item[\bop{alter\_entity} \{name, set\}]
+  Change a record type's label or its label field.
+\item[\bop{remove\_entity} \{name\}]
+  Hide a record type and its forms --- reversible; the table and data stay.
+  Refused while other types still reference it.
+\item[\bop{drop\_entity\_data} \{name\}]
+  \textbf{Destroys} the table and all its data.  Typed confirmation; refused
+  while physical references or relationships remain.
+\end{description}

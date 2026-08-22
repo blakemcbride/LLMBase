@@ -1,0 +1,15 @@
+{
+  "name": "llmbase-playwright-tests",
+  "version": "1.0.0",
+  "description": "LLMBase browser tests (run on demand against the dev servers on the shifted ports)",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "1.57.0",
+    "@types/node": "^24.10.1"
+  },
+  "scripts": {
+    "test": "PLAYWRIGHT_BROWSERS_PATH=$HOME/.local/share/ms-playwright playwright test",
+    "test:chromium": "PLAYWRIGHT_BROWSERS_PATH=$HOME/.local/share/ms-playwright playwright test --project=chromium",
+    "report": "playwright show-report"
+  }
+}

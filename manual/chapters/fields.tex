@@ -1,0 +1,79 @@
+\chapter{Record Types and Fields}
+\label{ch:fields}
+\index{entity}\index{record type}\index{field}
+
+A \emph{record type} (an ``entity'') is one kind of thing your application
+stores --- employees, projects, vaults, vehicles.  Each record type gets its
+own database table; each of its \emph{fields} is a typed column.  Every
+record automatically has an id and creation/update timestamps; you never
+declare those.
+
+\section{Field types}
+\index{field!types}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Type} & \textbf{Holds} & \textbf{Edited with} \\
+\midrule
+text        & one line of text            & text box (encryptable) \\
+longtext    & paragraphs                  & multi-line box \\
+integer     & a whole number              & numeric input \\
+money       & an amount, 2 places         & numeric input \\
+decimal     & a number, 6 places          & numeric input \\
+date        & a calendar date             & date picker \\
+time        & a time of day               & time input \\
+datetime    & date and time               & display-only (v1) \\
+boolean     & yes/no                      & checkbox \\
+lookup      & one of a fixed choice list  & dropdown \\
+reference   & a link to another record    & dropdown of that type \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A field can be \textbf{required} (the editor and the assistant both refuse
+to save without it).  The first required text field becomes the record
+type's \emph{label field} --- what a record is called when it appears in
+dropdowns, assignments, and chat answers.
+
+\section{Encrypted fields}
+\index{encryption}\index{field!encrypted}
+
+A text field can be marked \textbf{encrypted}: ``That number must be
+encrypted.''  Its values are stored unreadable in the database and decrypted
+only for authorized screens; grids mask it, search ignores it, and it never
+travels into a language model's context.  Encryption uses one
+installation-wide key set by your operator \emph{before} the first encrypted
+field is built (chapter~\ref{ch:safety}); an existing plain field can be
+encrypted in place, but never silently decrypted back.
+
+\section{Choice lists (lookups)}
+\index{lookup}\index{choice list}
+
+``Statuses are: active, inactive.''  A lookup is a named, fixed list of
+choices; a lookup field offers them as a dropdown and refuses anything
+else.  The choices are part of the application's functionality --- they
+travel with an export.
+
+\section{References and relationships}
+\index{reference}\index{relationship}\index{assignment}
+
+Two ways to connect record types:
+
+\begin{itemize}[nosep]
+\item A \textbf{reference field} links each record to \emph{one} record of
+  another type --- an employee's department.  The editor shows a dropdown of
+  the target type's records; a record that others still reference cannot be
+  deleted.
+\item A \textbf{relationship} connects two types many-to-many --- ``I assign
+  employees to projects.''  The system maintains the assignment table
+  itself, and the form gains an \ui{Assign} button
+  (chapter~\ref{ch:forms}).
+\end{itemize}
+
+\section{Names}
+\index{identifiers}
+
+You speak labels; the engine derives the technical names --- lowercase with
+underscores, at most 48 characters, never a reserved word.  Renaming a
+record type or field later is one instruction and preserves all data.

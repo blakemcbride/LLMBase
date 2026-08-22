@@ -1,0 +1,73 @@
+\chapter{Tenants, Users, and Permissions}
+\label{ch:administration}
+\index{administration}\index{tenant}
+
+\section{The administration company}
+\index{administration company}\index{tenant!administration}
+
+Tenant administration belongs to one special tenant, short name
+\texttt{admin}, whose only purpose is administering tenants and its own
+administrators.  \emph{Membership is the gate}: any user of the
+administration company may manage tenants, and no user of any other tenant
+can.  Its shell shows only \ui{Tenants} and \ui{Admin Users}.
+
+\section{The Tenants screen}
+\index{Tenants screen}
+
+One grid --- every tenant with its short name, company name, enabled flag,
+and schema version --- and five actions:
+
+\begin{description}[style=nextline,nosep]
+\item[New Tenant.]  Short name (what users type at login), company name, and
+  the tenant's first administrator --- a username and password created inside
+  the new tenant with the \perm{tenant\_admin} role; that person logs in and
+  creates everyone else.  Optionally select an export file as the tenant's
+  \emph{initial functionality} (chapter~\ref{ch:sharing}).
+\item[Enable/Disable.]  A disabled tenant's logins stop working and its
+  sessions die on their next request.  Reversible --- this is the lock, not
+  the delete.
+\item[Export Tenant.]  Download the tenant's functionality as a file ---
+  never its data (chapter~\ref{ch:sharing}).
+\item[Import Script.]  Give the selected (existing, not-yet-built) tenant
+  the functionality of an export file.
+\item[Delete.]  \index{tenant!deletion}Remove the tenant \emph{totally} ---
+  its records, users, memories, build history, everything.  Behind an
+  are-you-sure confirmation, irreversible, and audited.  Disable is the
+  reversible alternative; if in doubt, have your operator take a database
+  backup first.  The administration tenant itself can never be deleted ---
+  the refusal is built into the engine.
+\end{description}
+
+\section{Users and roles}
+\index{users}\index{roles}
+
+Each tenant manages its own users on its \screen{Users}
+(\perm{llmbase.user.admin}).  A user has a name, a password, an active flag,
+and a role:
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Role} & \textbf{May} \\
+\midrule
+\perm{tenant\_admin} & everything, including building and administration \\
+\perm{staff}         & read and write records and memories \\
+\perm{readonly}      & read \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Roles grant permissions (appendix~\ref{app:permissions}); the server
+enforces permissions on every call --- screens merely hide what a user
+cannot do.  Role changes take effect within about two minutes without a
+re-login.  Every user can change their own password (\ui{Change Password}).
+
+\section{Isolation, stated plainly}
+\index{tenant!isolation}
+
+Your tenant is a wall.  Its identity comes from the login session on the
+server --- nothing a browser sends can name a tenant --- and every query a
+request makes runs inside that tenant's own schema.  Identical record types,
+identical usernames, even identical record numbers in two tenants never
+touch.  The audit trail, the build log, the memories, the records: all of it
+lives inside the schema and moves with it.

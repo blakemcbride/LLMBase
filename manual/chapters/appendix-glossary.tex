@@ -1,0 +1,47 @@
+\chapter{Glossary}
+\label{app:glossary}
+\index{glossary}
+
+\begin{description}[style=nextline]
+\item[Assistant]  The chat.  In Use mode it answers, remembers, and operates
+  records; in Build mode it changes what the application is.
+\item[Build Log]  The append-only record of every applied build instruction
+  --- your words plus the exact operations.  The application's replayable
+  definition.
+\item[Build mode]  The chat switch (administrators only) under which
+  instructions change the application itself, via plan and Apply.
+\item[Build operation]  One entry of the fixed vocabulary
+  (appendix~\ref{app:ops}) that instructions compile into.
+\item[Catalog]  The stored definition of the built application --- record
+  types, fields, choice lists, relationships, forms, navigation.  Every
+  screen renders from it.
+\item[Encrypted field]  A text field stored unreadable under the
+  installation's one encryption key; decrypted only for authorized screens,
+  excluded from search, masked in grids, never sent to a language model.
+\item[Export file (build script)]  A downloaded JSON file holding the build
+  log --- the functionality and the build conversation, never any records.
+\item[Field]  One typed value on a record type.
+\item[Form]  A generated input screen (list + editor) over one record type.
+\item[Kernel]  What ships before you build: LLM, embeddings model,
+  PostgreSQL, chat, memories, tenancy, users, roles, audit.
+\item[Label field]  The text field whose value stands for a record in
+  dropdowns, assignments, and chat answers.
+\item[Lookup]  A named, fixed choice list; a lookup field offers exactly its
+  values.
+\item[Memory]  Generic remembered information, user-scoped (yours alone) or
+  tenant-scoped (shared).
+\item[Record type (entity)]  One kind of record your application stores;
+  one database table.
+\item[Reference field]  A field linking each record to one record of another
+  type.
+\item[Reinterpret]  Replay mode in which the English instructions are
+  re-compiled by the language model --- a fresh derivation.
+\item[Relationship]  A many-to-many connection between two record types,
+  managed through the form's Assign button.
+\item[Replay]  Applying an export file to a tenant: exactly (the operations
+  re-execute) or by reinterpretation.
+\item[Tenant]  One company's isolated workspace: its own users, memories,
+  built application, records, and settings, in its own database schema.
+\item[Administration company]  The special tenant (\texttt{admin}) whose
+  users manage tenants --- and nothing else.
+\end{description}

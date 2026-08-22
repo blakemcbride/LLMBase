@@ -1,0 +1,196 @@
+% LLMBase User Manual
+% Build:  make          (runs pdflatex twice + makeindex; output manual.pdf)
+% The PDF is a build product and is NOT stored in the repository.
+% A double-sided book: chapters open on recto pages, margins are mirrored
+% for binding, and running heads carry the chapter/section names.
+
+\documentclass[11pt,twoside,openright]{book}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[inner=3.2cm,outer=2.4cm,top=2.8cm,bottom=3.0cm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{emptypage}          % truly blank versos between chapters
+\usepackage{makeidx}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[colorlinks=true,linkcolor=blue!40!black,urlcolor=blue!40!black]{hyperref}
+
+\makeindex
+
+% ---------------------------------------------------------------- typography
+\setlength{\parskip}{2pt}
+\lstset{
+  basicstyle=\ttfamily\small,
+  frame=single,
+  framerule=0.3pt,
+  xleftmargin=1em,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true
+}
+
+% Inline UI names, permission names, and build-operation names
+\newcommand{\ui}[1]{\textsf{\textbf{#1}}}
+\newcommand{\perm}[1]{\texttt{#1}}
+\newcommand{\bop}[1]{\texttt{#1}}
+\newcommand{\screen}[1]{\ui{#1} screen}
+
+% ---------------------------------------------------------------- headers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\small\nouppercase{\leftmark}}   % chapter on verso
+\fancyhead[RO]{\small\nouppercase{\rightmark}}  % section on recto
+\fancyfoot[LE,RO]{\thepage}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter.\ #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\ #1}}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[LE,RO]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}}
+
+\newcommand{\version}{0.1.0}
+
+\begin{document}
+
+% ================================================================ FRONT MATTER
+\frontmatter
+
+\begin{titlepage}
+  \centering
+  \vspace*{3cm}
+  {\Huge\bfseries LLMBase\par}
+  \vspace{0.6cm}
+  {\LARGE User Manual\par}
+  \vspace{2.5cm}
+  {\large A business system that builds itself from conversation\par}
+  \vspace{0.4cm}
+  {\large --- executed by deterministic, audited code\par}
+  \vfill
+  {\large Version \version\par}
+  \vspace{0.5cm}
+  {\large \today\par}
+\end{titlepage}
+
+% Copyright / edition page (verso of the title page)
+\thispagestyle{empty}
+\vspace*{\fill}
+\noindent
+This manual describes LLMBase.  The build specification is \texttt{LLMBase-Spec.md} in the
+source repository; developer documentation lives in \texttt{docs/}, and
+deployment procedures in \texttt{DEPLOYMENT.md}.
+\vspace{1em}
+
+\noindent
+LLMBase lives at \url{https://github.com/blakemcbride/LLMBase}.
+\vspace{1em}
+
+\noindent
+LLMBase is built on the \textbf{Kiss Web Development Framework}
+(\url{https://github.com/blakemcbride/Kiss}, \url{https://kissweb.org}).
+\vspace{1em}
+
+\noindent
+The PDF of this manual is generated from its \LaTeX{} sources
+(\texttt{manual/}) with \texttt{make} and is deliberately not stored in
+the repository.
+\vspace*{\fill}
+
+\chapter{Preface}
+
+Most business software arrives as a fixed set of screens somebody else
+designed.  This system arrives nearly empty --- and that is its central
+feature.  You describe, in plain language, what you want to keep track of and
+how you want to work with it; the system shows you its plan; and when you
+approve, it constructs the tables, forms, and buttons.  From that moment your
+organization has an application that fits it exactly, together with a
+complete, replayable record of every instruction that shaped it.
+
+Three commitments run through everything:
+
+\begin{enumerate}[nosep]
+\item \textbf{The AI never executes anything.}  Language models propose;
+  deterministic, testable code validates, applies, and renders.  The plan you
+  confirm is derived from the operations themselves, not from what the model
+  says about them.
+\item \textbf{Nothing happens without you.}  Every change to the application
+  is shown as a plan and applied only on your explicit approval; operations
+  that destroy data demand that you type the name of what would be destroyed.
+\item \textbf{Everything is accountable.}  Every build instruction, record
+  change, permission denial, and administrative act lands in a per-tenant
+  audit trail, and the whole application can be reproduced from its build
+  history at any time.
+\end{enumerate}
+
+\section*{How the book is organized}
+
+\begin{description}[style=nextline]
+  \item[Part I --- The Idea] What the system is, and your first session.
+  \item[Part II --- Building Your Application] The build conversation, the
+    field and record types at your disposal, and forms and navigation.
+  \item[Part III --- Using Your Application] Entering and finding records ---
+    through the generated screens and through conversation --- plus the
+    assistant's standing memories.
+  \item[Part IV --- Sharing and Replay] Exporting a tenant's functionality
+    (never its data), starting new tenants from a prior export, and the two
+    replay modes.
+  \item[Part V --- Administration] Tenants, users and permissions, language
+    model configuration, encryption, auditing, and the production safety
+    checklist.
+  \item[Appendices] Reference tables: the build operations, permissions, and
+    a glossary.
+\end{description}
+
+\section*{Conventions}
+
+Screen and button names appear like \ui{Build Log} or \ui{Export Tenant}.
+Permission names appear like \perm{llmbase.admin}; build-operation names like
+\bop{define\_entity}.  Things you type --- chat instructions, configuration
+values --- appear in \texttt{typewriter text}.  The index at the back is the
+fastest way in.
+
+\cleardoublepage
+\tableofcontents
+
+% ================================================================ MAIN MATTER
+\mainmatter
+
+\part{The Idea}
+\input{chapters/philosophy}
+\input{chapters/getting-started}
+
+\part{Building Your Application}
+\input{chapters/building}
+\input{chapters/fields}
+\input{chapters/forms}
+
+\part{Using Your Application}
+\input{chapters/using}
+\input{chapters/chat}
+\input{chapters/memory}
+
+\part{Sharing and Replay}
+\input{chapters/sharing}
+
+\part{Administration}
+\input{chapters/administration}
+\input{chapters/llm}
+\input{chapters/safety}
+
+% ================================================================ APPENDICES
+\appendix
+\input{chapters/appendix-operations}
+\input{chapters/appendix-permissions}
+\input{chapters/appendix-glossary}
+
+% ================================================================ BACK MATTER
+\backmatter
+\cleardoublepage
+\printindex
+
+\end{document}

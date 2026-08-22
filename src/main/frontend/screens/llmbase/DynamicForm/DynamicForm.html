@@ -1,0 +1,45 @@
+<div>
+
+    <h3 style="margin-top: 0;" id="df-title"><text-label id="df-title-label"></text-label></h3>
+
+    <!-- The master selector of a scoped form: the first thing the user picks.
+         Hidden entirely on forms that are not scoped. -->
+    <div id="df-scope-bar" style="margin-bottom: 10px; display: none;">
+        <text-label id="df-scope-label" style="margin-right: 8px;"></text-label>
+        <drop-down id="df-scope" style="width: 300px;"></drop-down>
+    </div>
+
+    <div style="margin-bottom: 8px;">
+        <text-input id="df-search" style="width: 220px;" placeholder="Search"></text-input>
+        <push-button id="df-search-go" style="margin-left: 6px;">Search</push-button>
+        <push-button id="df-new" style="margin-left: 18px;">New</push-button>
+        <push-button id="df-edit">Edit</push-button>
+        <push-button id="df-delete">Delete</push-button>
+        <push-button id="df-assign" style="margin-left: 18px;"></push-button>
+    </div>
+
+    <div id="df-grid" style="width: 860px; height: 400px;"></div>
+
+    <popup id="df-popup" width="520px" height="500px">
+        <popup-title>Record</popup-title>
+        <popup-body>
+            <div id="df-fields" style="max-height: 360px; overflow-y: auto;"></div>
+            <div style="margin-top: 14px;">
+                <push-button id="df-ok">OK</push-button>
+                <push-button id="df-cancel" style="margin-left: 8px;">Cancel</push-button>
+            </div>
+        </popup-body>
+    </popup>
+
+    <popup id="df-assign-popup" width="420px" height="460px">
+        <popup-title>Assignments</popup-title>
+        <popup-body>
+            <div id="df-assign-list" style="max-height: 320px; overflow-y: auto;"></div>
+            <div style="margin-top: 14px;">
+                <push-button id="df-assign-ok">OK</push-button>
+                <push-button id="df-assign-cancel" style="margin-left: 8px;">Cancel</push-button>
+            </div>
+        </popup-body>
+    </popup>
+
+</div>

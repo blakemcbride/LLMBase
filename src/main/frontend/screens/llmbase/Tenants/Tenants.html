@@ -1,0 +1,77 @@
+<div>
+
+    <h3 style="margin-top: 0;">Tenants</h3>
+
+    <div style="margin-bottom: 8px;">
+        Master schema version: <text-label id="tn-master-version"></text-label>
+    </div>
+
+    <div id="tenants-grid" style="width: 720px; height: 360px;"></div>
+
+    <div style="margin-top: 10px;">
+        <push-button id="tenants-new">New Tenant</push-button>
+        <push-button id="tenants-toggle" style="margin-left: 8px;">Enable/Disable</push-button>
+        <push-button id="tenants-export" style="margin-left: 8px;">Export Tenant</push-button>
+        <push-button id="tenants-import" style="margin-left: 8px;">Import Script</push-button>
+        <push-button id="tenants-delete" style="margin-left: 24px;">Delete</push-button>
+    </div>
+
+
+    <popup id="tenant-import-popup" height="420px" width="580px">
+        <popup-title>Import Build Script</popup-title>
+        <popup-body>
+            <div style="margin: 10px;">
+                <div style="margin-bottom: 6px;">
+                    Give tenant "<text-label id="ti-target"></text-label>" the functionality of an
+                    Export Tenant file.  Only the application definition transfers — never any
+                    records.  The target must not have built anything yet.
+                </div>
+                <file-upload id="ti-script-file" accept=".json,application/json"></file-upload>
+                <div style="margin-top: 8px;">
+                    <div style="display: inline-block; width: 110px; text-align: right; margin-right: 8px;">Replay mode:</div>
+                    <drop-down id="ti-replay-mode" style="width: 260px;"></drop-down>
+                </div>
+                <div style="margin-top: 16px; text-align: center;">
+                    <push-button id="ti-ok">Import</push-button>
+                    <push-button id="ti-cancel" style="margin-left: 16px;">Cancel</push-button>
+                </div>
+            </div>
+        </popup-body>
+    </popup>
+
+    <popup id="tenant-new-popup" height="560px" width="560px">
+        <popup-title>New Tenant</popup-title>
+        <popup-body>
+            <div style="margin: 10px;">
+                <div style="display: inline-block; width: 130px; text-align: right; margin-right: 8px;">Short name:</div>
+                <text-input id="tn-short" style="width: 140px;" required minlength="2" maxlength="10"></text-input>
+                <br>
+                <div style="display: inline-block; width: 130px; text-align: right; margin-right: 8px; margin-top: 12px;">Company name:</div>
+                <text-input id="tn-name" style="width: 240px; margin-top: 12px;" required minlength="2"></text-input>
+                <br>
+                <div style="display: inline-block; width: 130px; text-align: right; margin-right: 8px; margin-top: 12px;">First admin user:</div>
+                <text-input id="tn-user" style="width: 180px; margin-top: 12px;" required minlength="2"></text-input>
+                <br>
+                <div style="display: inline-block; width: 130px; text-align: right; margin-right: 8px; margin-top: 12px;">Password:</div>
+                <text-input id="tn-password" style="width: 180px; margin-top: 12px;" required password></text-input>
+                <br>
+                <div style="display: inline-block; width: 130px; text-align: right; margin-right: 8px; margin-top: 12px;">Confirm:</div>
+                <text-input id="tn-password2" style="width: 180px; margin-top: 12px;" required password></text-input>
+                <div style="margin-top: 16px; margin-bottom: 4px;">
+                    Initial functionality (optional — select a prior Export Tenant file; the new
+                    tenant starts with that application, empty of data):
+                </div>
+                <file-upload id="tn-script-file" accept=".json,application/json"></file-upload>
+                <div style="margin-top: 8px;">
+                    <div style="display: inline-block; width: 130px; text-align: right; margin-right: 8px;">Replay mode:</div>
+                    <drop-down id="tn-replay-mode" style="width: 260px;"></drop-down>
+                </div>
+                <div style="margin-top: 20px; text-align: center;">
+                    <push-button id="tn-ok">Create</push-button>
+                    <push-button id="tn-cancel" style="margin-left: 16px;">Cancel</push-button>
+                </div>
+            </div>
+        </popup-body>
+    </popup>
+
+</div>
