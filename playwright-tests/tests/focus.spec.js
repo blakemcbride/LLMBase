@@ -3,7 +3,7 @@
 // pure grids have nothing to focus and are not covered here.
 
 const { test, expect } = require('@playwright/test');
-const { login } = require('./helpers');
+const { login, serverIdle } = require('./helpers');
 
 const BACKEND = 'http://localhost:8101/rest';
 
@@ -63,6 +63,7 @@ test.describe('default focus', () => {
     await login(page, 'demo', 'kiss', 'password');
     await page.click('#llmbase-nav-build');
     await page.waitForSelector('#bl-grid .ag-root-wrapper');
+    await serverIdle(page);
     await page.click('#bl-import');
     await page.waitForSelector('#bl-import-file');
     await expect.poll(() => focused(page)).toBe('bl-import-file');
@@ -72,6 +73,7 @@ test.describe('default focus', () => {
     await login(page, 'admin', 'kiss', 'password');
     await page.click('#llmbase-nav-tenants');
     await page.waitForSelector('#tenants-grid .ag-root-wrapper');
+    await serverIdle(page);
     await page.click('#tenants-new');
     await page.waitForSelector('#tn-short');
     await expect.poll(() => focused(page)).toBe('tn-short');

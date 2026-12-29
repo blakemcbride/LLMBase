@@ -23,6 +23,9 @@ async function login(page, company, username, password) {
   //  whole business nav for the admin tenant) as soon as permissions load, so a
   //  button like Dashboard can already be hidden by the time we poll for it.
   await page.waitForSelector('#llmbase-nav-logout');
+  //  The nav ignores clicks until the shell has loaded the user's permissions.
+  await page.waitForFunction(() => Utils.getData('llmbasePermissions'));
+  await serverIdle(page);
 }
 
 /**
@@ -46,4 +49,13 @@ async function logout(page) {
   await page.waitForSelector('#company');
 }
 
-module.exports = { login, logout, openChat };
+/**
+ * Wait until no server call is in progress.  Kiss ignores button clicks during a
+ * call (it prevents double submission), so a click made while a screen is still
+ * loading its data does nothing.
+ */
+async function serverIdle(page) {
+  await page.waitForFunction(() => Utils.suspendDepth === 0);
+}
+
+module.exports = { login, logout, openChat, serverIdle };
