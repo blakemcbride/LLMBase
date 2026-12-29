@@ -155,11 +155,11 @@ Chat to **Build mode** and describe your application.
 
 ```sh
 ./bld unit-tests
-java -cp "work/KissUnitTest.jar:tomcat/lib/servlet-api.jar:work/exploded/WEB-INF/lib/*" \
+java -cp "work/KissUnitTest.jar:libs/*" \
      org.junit.platform.console.ConsoleLauncher execute --select-package com.llmbase
 ```
 
-499 JUnit tests, all against a real PostgreSQL database that is dropped and
+138 JUnit tests, all against a real PostgreSQL database that is dropped and
 recreated per run, and all driven by the deterministic mock provider — no
 network, no model. The browser suite (Playwright, 11 specs) drives the real UI:
 
@@ -176,7 +176,7 @@ src/main/precompiled/com/llmbase/    the engine (Java) — catalog, builder,
 src/main/backend/services/llmbase/   JSON-RPC endpoints (Groovy, hot-reloaded)
 src/main/backend/scripts/llmbase/    versioned schema migrations
 src/main/frontend/screens/llmbase/   kernel screens + the generic built-form screen
-src/test/app/com/llmbase/            JUnit suite
+src/test/core/com/llmbase/           JUnit suite
 ```
 
 Requests are authenticated, then the connection is switched to the caller's
@@ -206,8 +206,9 @@ Kiss supplies everything underneath the kernel — the JSON-RPC service layer an
 its hot-reloaded Groovy services, the database layer this system generates
 schemas through, the front-end component library the built forms are rendered
 with, the authentication and session machinery, the LLM client classes, and the
-`bld` build system. The framework's source is included in this repository under
-`src/main/core` and `src/main/frontend/kiss`. Kiss's own README, manual, and API
+`bld` build system. The framework is included in this repository as
+`libs/Kiss.jar`; `bld` unpacks its front-end part into `src/main/frontend/kiss`
+and its reference into `AI/KnowledgeBase.md`. Kiss's source, README, manual, and API
 documentation are not duplicated here — they live in the
 [Kiss repository](https://github.com/blakemcbride/Kiss) and at
 [kissweb.org](https://kissweb.org). This repository's `manual/` directory is the

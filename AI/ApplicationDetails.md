@@ -41,10 +41,19 @@ Web-service endpoints:     src/main/backend/services/llmbase/**  (package servic
 Schema/seed files:         src/main/backend/scripts/llmbase/**   (from Phase 2)
 Screens:                   src/main/frontend/screens/llmbase/**  (Shell + sub-screens)
 Routes:                    src/main/frontend/routes.js          (/llmbase shell + /llmbase/* sub-screens)
-Tests:                     src/test/app/com/llmbase/**           (JUnit 5; ./bld -v test)
+Tests:                     src/test/core/com/llmbase/**          (JUnit 5; ./bld unit-tests)
 Configuration:             src/main/backend/application.ini     (LlmBase* keys, [main] section)
                            typed access via com.llmbase.Config
 ```
+
+## The Kiss framework
+
+Kiss is `libs/Kiss.jar`; its source is in the canonical Kiss repository.  `src/main/frontend/kiss/`,
+Kiss's files in `src/main/frontend/lib/` and `AI/KnowledgeBase.md` are unpacked from it by `bld` and
+are not in git (after a fresh clone run `./bld libs`).  Never edit them; a change to Kiss is made in
+Kiss.  To upgrade, run `./upgrade-kiss <this directory>` in the Kiss repository.
+`src/main/precompiled/Tasks.java` has only the port block, the database drivers, and the cleaning of
+the manual's build products.
 
 ## Key Decisions
 
@@ -97,7 +106,7 @@ Everything carries that name:
   old name (`LlmBase`, `LlmBaseConnectionPreparer`), every `application.ini`
   key prefix (`LlmBase*`), the backend service / script / screen / test
   directories (`services/llmbase`, `scripts/llmbase`, `screens/llmbase`,
-  `src/test/app/com/llmbase`), the permission strings (`llmbase.read` …), the
+  `src/test/core/com/llmbase`), the permission strings (`llmbase.read` …), the
   route root and shell ids (`/llmbase`, `/llmbase/*`, `llmbase-screen-area`,
   `llmbase-nav-*`), the client-side state keys (`llmbasePermissions`,
   `llmbaseChatHistory`), and all live documentation.
@@ -138,12 +147,7 @@ every `CHANGE-ME` / `GENERATE-ME` value.
 publication, every mention of the commercial system whose schema-per-tenant
 design informed D12 was removed from this repository — from these notes, from
 `LLMBase-Plan.md`, from the `Login` / `TenantProvisioner` / `TenantRegistry`
-comments, and from the commented example mappings in the Kiss Lisp files
-(`src/main/core/org/kissweb/lisp/*.lisp`), where product-specific class names
-violated the framework's own application-neutrality rule.  The design rationale
-survives in neutral wording.  **The Lisp change is to generic framework code
-and must be upstreamed to the canonical Kiss repository**; the owner's
-authorship lines were left untouched.
+comments.  The design rationale survives in neutral wording.
 
 **The manual (2026-08-22).**  `manual/` is the **LLMBase user manual** (LaTeX:
 `manual.tex` + `chapters/*.tex`, built with `make` — 50 pages, 5 parts, 12
@@ -151,8 +155,8 @@ chapters, 3 appendices).  It was moved here from `user-manual/` when the Kiss
 framework's own manual, which previously occupied `manual/`, was removed from
 this repository: that manual documents the framework, not this application, and
 it lives in the Kiss repository and at kissweb.org.  The PDF is a build product
-and is never committed.  `Tasks.java`'s clean targets were repointed from the
-old Kiss manual artifacts to `manual/manual.*`.  Note that `AI/KnowledgeBase.md`
+and is never committed.  `./bld clean` and
+`realclean` also remove its build products.  Note that `AI/KnowledgeBase.md`
 still describes the stock Kiss arrangement (framework manual + JSDoc generated
 from `manual/`); that is the generic framework description and is correct for
 Kiss generally, but this repository does not carry those framework documents.

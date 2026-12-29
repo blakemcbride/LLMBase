@@ -31,8 +31,8 @@ Backend service root:      src/main/backend/            (hot-reloaded Groovy/Jav
 Shared compiled Java:      src/main/precompiled/         (needs package decl; compiled by
                            ./bld -v build; server restart required to pick up changes)
 
-Framework core (read-only): src/main/core/               (org.kissweb.*  — DO NOT MODIFY)
-Frontend framework (read-only): src/main/frontend/kiss/  — DO NOT MODIFY
+Framework core:            libs/Kiss.jar                (org.kissweb.*; source in the Kiss repository)
+Frontend framework (read-only): src/main/frontend/kiss/  — unpacked from Kiss.jar; DO NOT MODIFY
 
 Frontend root:             src/main/frontend/
   Screens:                 src/main/frontend/screens/<Name>/<Name>.html + .js
@@ -65,9 +65,8 @@ Auth/permission:           Session auth only (UserCache/UserData, boot-id restar
                            permission system — it must be built at the application
                            layer (Phase 3).
 
-Tests:                     JUnit 5 under src/test/app/** (application tests; the
-                           framework's own tests stay in src/test/core, which
-                           upgrade-kiss overwrites). Run: ./bld -v test
+Tests:                     JUnit 5 under src/test/core/** (the framework's own
+                           tests are in the Kiss repository). Run: ./bld unit-tests
 
 Build commands:            ./bld build | ./bld unitTests (builds work/KissUnitTest.jar;
                            run via JUnit ConsoleLauncher — see ApplicationDetails.md) |
@@ -114,7 +113,7 @@ framework namespace). Instead:
 | Thin JSON-RPC endpoints (one Groovy class per screen/feature area) | `src/main/backend/services/llmbase/**` | `services.llmbase` | hot reload |
 | Schema + seed SQL/JSON | `src/main/backend/scripts/llmbase/**` | n/a | applied at startup |
 | Screens | `src/main/frontend/screens/llmbase/**` | n/a | static, reload browser |
-| Tests | `src/test/app/com/llmbase/**` | `com.llmbase.*` | `./bld unit-tests` |
+| Tests | `src/test/core/com/llmbase/**` | `com.llmbase.*` | `./bld unit-tests` |
 
 Rationale: business-critical deterministic logic (tool registry, permission checks,
 invoice math, procedure engine) belongs in compiled, testable Java shared across
@@ -366,7 +365,7 @@ provider/model overrides are a possible later phase, not MVP.
 
 ## 3. Cross-Cutting Conventions (apply to every phase)
 
-1. **Never modify** `src/main/core/**` or `src/main/frontend/kiss/**`. If a
+1. **Never modify** `src/main/frontend/kiss/**` (unpacked from `libs/Kiss.jar`). If a
    framework gap is found, document it in `AI/ApplicationDetails.md` and work
    around it at the application layer.
 2. Coding style: if-statement bodies on the next line (project rule); Kiss
@@ -405,7 +404,7 @@ provider/model overrides are a possible later phase, not MVP.
 
 ## 4. Testing Strategy
 
-- **Unit/service tests:** JUnit 5 under `src/test/app/com/llmbase/**`; a shared
+- **Unit/service tests:** JUnit 5 under `src/test/core/com/llmbase/**`; a shared
   `TestDb` helper connects to local PostgreSQL, drops/recreates the
   `llmbase_test` database, runs `SchemaMigrator` (admin + master), provisions
   two test tenants through `TenantProvisioner`, and hands out Kiss
